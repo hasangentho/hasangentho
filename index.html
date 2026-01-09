@@ -1,0 +1,2090 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembelajaran Pembubutan - Teknik Mesin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&amp;family=Orbitron:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .font-orbitron {
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    /* Animated Background */
+    .hero-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+      animation: rotate 20s linear infinite;
+    }
+    
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.3);
+      animation: float 15s infinite ease-in-out;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+      25% { transform: translateY(-100px) translateX(50px); opacity: 0.8; }
+      50% { transform: translateY(-50px) translateX(-30px); opacity: 0.5; }
+      75% { transform: translateY(-150px) translateX(20px); opacity: 0.7; }
+    }
+    
+    /* Gear Animation */
+    .gear {
+      animation: spin 10s linear infinite;
+    }
+    
+    .gear-reverse {
+      animation: spin-reverse 8s linear infinite;
+    }
+    
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    @keyframes spin-reverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    
+    /* Card Hover Effects */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.25);
+    }
+    
+    /* Glowing Border */
+    .glow-border {
+      position: relative;
+      background: linear-gradient(135deg, #1e293b, #334155);
+      border-radius: 16px;
+    }
+    
+    .glow-border::before {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(45deg, #3b82f6, #8b5cf6, #3b82f6, #8b5cf6);
+      border-radius: 18px;
+      z-index: -1;
+      background-size: 400% 400%;
+      animation: gradient-shift 3s ease infinite;
+    }
+    
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    /* Pulse Animation */
+    .pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.6); }
+    }
+    
+    /* Text Gradient */
+    .text-gradient {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Scroll Animation */
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .scroll-animate.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Nav Animation */
+    .nav-link {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: -100%;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      transition: left 0.3s ease;
+    }
+    
+    .nav-link:hover::after {
+      left: 0;
+    }
+    
+    /* Button Shine Effect */
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-shine::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .btn-shine:hover::before {
+      left: 100%;
+    }
+    
+    /* Accordion Animation */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.3s ease;
+    }
+    
+    .accordion-content.open {
+      max-height: 2000px;
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+    
+    /* Progress Bar Animation */
+    .progress-bar {
+      animation: progress 1.5s ease forwards;
+    }
+    
+    @keyframes progress {
+      from { width: 0%; }
+    }
+    
+    /* Typing Animation */
+    .typing {
+      overflow: hidden;
+      border-right: 3px solid #3b82f6;
+      white-space: nowrap;
+      animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+    }
+    
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    
+    @keyframes blink-caret {
+      from, to { border-color: transparent; }
+      50% { border-color: #3b82f6; }
+    }
+    
+    /* Ripple Effect */
+    .ripple {
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .ripple::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    .ripple:active::after {
+      width: 300px;
+      height: 300px;
+    }
+    
+    /* 3D Card Effect */
+    .card-3d {
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+    
+    .card-3d:hover {
+      transform: rotateY(5deg) rotateX(5deg);
+    }
+    
+    /* Smooth Scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Quiz Option Animation */
+    .quiz-option {
+      transition: all 0.3s ease;
+    }
+    
+    .quiz-option:hover {
+      transform: translateX(10px);
+      background: rgba(59, 130, 246, 0.2);
+    }
+    
+    .quiz-option.correct {
+      background: rgba(34, 197, 94, 0.3) !important;
+      border-color: #22c55e !important;
+    }
+    
+    .quiz-option.incorrect {
+      background: rgba(239, 68, 68, 0.3) !important;
+      border-color: #ef4444 !important;
+    }
+    
+    /* Loading Spinner */
+    .spinner {
+      border: 3px solid rgba(59, 130, 246, 0.3);
+      border-top-color: #3b82f6;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    /* Lathe Machine SVG Animation */
+    .lathe-part {
+      animation: lathe-move 2s ease-in-out infinite alternate;
+    }
+    
+    @keyframes lathe-move {
+      from { transform: translateX(0); }
+      to { transform: translateX(10px); }
+    }
+    
+    /* Section Divider */
+    .section-divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #3b82f6, #8b5cf6, #3b82f6, transparent);
+    }
+    
+    /* Counter Animation */
+    .counter {
+      transition: all 0.3s ease;
+    }
+    
+    /* Video Container */
+    .video-container {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+    }
+    
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    
+    /* Tab Animation */
+    .tab-indicator {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    /* Tooltip */
+    .tooltip {
+      position: relative;
+    }
+    
+    .tooltip::before {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(-5px);
+      padding: 8px 12px;
+      background: #1e293b;
+      color: white;
+      border-radius: 8px;
+      font-size: 12px;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    .tooltip:hover::before {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(-10px);
+    }
+    
+    /* Marquee */
+    .marquee {
+      animation: marquee 20s linear infinite;
+    }
+    
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    
+    /* Image Zoom */
+    .img-zoom {
+      transition: transform 0.5s ease;
+    }
+    
+    .img-zoom:hover {
+      transform: scale(1.1);
+    }
+    
+    /* Neon Text */
+    .neon-text {
+      text-shadow: 0 0 10px #3b82f6, 0 0 20px #3b82f6, 0 0 30px #3b82f6;
+    }
+    
+    /* Shake Animation */
+    .shake:hover {
+      animation: shake 0.5s ease;
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    
+    /* Bounce Animation */
+    .bounce-in {
+      animation: bounce-in 0.6s ease;
+    }
+    
+    @keyframes bounce-in {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    /* Slide Animation */
+    .slide-in-left {
+      animation: slide-in-left 0.6s ease forwards;
+    }
+    
+    @keyframes slide-in-left {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    .slide-in-right {
+      animation: slide-in-right 0.6s ease forwards;
+    }
+    
+    @keyframes slide-in-right {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    /* Fade Up */
+    .fade-up {
+      animation: fade-up 0.6s ease forwards;
+    }
+    
+    @keyframes fade-up {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    /* Scale Animation */
+    .scale-in {
+      animation: scale-in 0.5s ease forwards;
+    }
+    
+    @keyframes scale-in {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+      border-radius: 5px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #2563eb, #7c3aed);
+    }
+    
+    /* Active Nav */
+    .nav-active {
+      color: #3b82f6 !important;
+    }
+    
+    .nav-active::after {
+      left: 0 !important;
+    }
+    
+    /* Component Icon Hover */
+    .component-icon {
+      transition: all 0.3s ease;
+    }
+    
+    .component-card:hover .component-icon {
+      transform: scale(1.2) rotate(10deg);
+    }
+    
+    /* Sparkle Animation */
+    .sparkle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: sparkle 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    
+    /* Wave Animation */
+    .wave {
+      animation: wave 2s ease-in-out infinite;
+    }
+    
+    @keyframes wave {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    /* Stagger Animation */
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .stagger-5 { animation-delay: 0.5s; }
+    .stagger-6 { animation-delay: 0.6s; }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-slate-900 text-white overflow-auto">
+  <div id="app" class="w-full h-full"><!-- Navigation -->
+   <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-slate-900/90 backdrop-blur-lg border-b border-slate-700/50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16">
+      <div class="flex items-center gap-3"><!-- Logo Gear -->
+       <div class="relative w-10 h-10">
+        <svg class="gear w-10 h-10 text-blue-500" viewbox="0 0 24 24" fill="currentColor"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1 0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66z" />
+        </svg>
+       </div><span id="nav-title" class="font-orbitron font-bold text-xl text-gradient">PEMBUBUTAN</span>
+      </div><!-- Desktop Menu -->
+      <div class="hidden md:flex items-center gap-8"><a href="#home" class="nav-link py-2 text-slate-300 hover:text-white transition-colors" data-section="home">Beranda</a> <a href="#tujuan" class="nav-link py-2 text-slate-300 hover:text-white transition-colors" data-section="tujuan">Tujuan</a> <a href="#pengertian" class="nav-link py-2 text-slate-300 hover:text-white transition-colors" data-section="pengertian">Pengertian</a> <a href="#fungsi" class="nav-link py-2 text-slate-300 hover:text-white transition-colors" data-section="fungsi">Fungsi</a> <a href="#komponen" class="nav-link py-2 text-slate-300 hover:text-white transition-colors" data-section="komponen">Komponen</a> <a href="#video" class="nav-link py-2 text-slate-300 hover:text-white transition-colors" data-section="video">Video</a> <a href="#quiz" class="nav-link py-2 text-slate-300 hover:text-white transition-colors" data-section="quiz">Latihan</a>
+      </div><!-- Mobile Menu Button --> <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 transition-colors">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+     </div><!-- Mobile Menu -->
+     <div id="mobile-menu" class="md:hidden hidden pb-4">
+      <div class="flex flex-col gap-2"><a href="#home" class="px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all">Beranda</a> <a href="#tujuan" class="px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all">Tujuan</a> <a href="#pengertian" class="px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all">Pengertian</a> <a href="#fungsi" class="px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all">Fungsi</a> <a href="#komponen" class="px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all">Komponen</a> <a href="#video" class="px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all">Video</a> <a href="#quiz" class="px-4 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all">Latihan</a>
+      </div>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="home" class="hero-bg min-h-screen relative flex items-center justify-center pt-16 overflow-hidden"><!-- Particles -->
+    <div class="particle" style="width: 10px; height: 10px; top: 20%; left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="width: 15px; height: 15px; top: 60%; left: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="width: 8px; height: 8px; top: 30%; left: 80%; animation-delay: 4s;"></div>
+    <div class="particle" style="width: 12px; height: 12px; top: 70%; left: 70%; animation-delay: 1s;"></div>
+    <div class="particle" style="width: 6px; height: 6px; top: 40%; left: 50%; animation-delay: 3s;"></div>
+    <div class="particle" style="width: 14px; height: 14px; top: 80%; left: 30%; animation-delay: 5s;"></div><!-- Decorative Gears -->
+    <div class="absolute top-20 left-10 opacity-10">
+     <svg class="gear w-32 h-32 text-blue-500" viewbox="0 0 24 24" fill="currentColor"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1 0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66z" />
+     </svg>
+    </div>
+    <div class="absolute bottom-20 right-10 opacity-10">
+     <svg class="gear-reverse w-48 h-48 text-purple-500" viewbox="0 0 24 24" fill="currentColor"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1 0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66z" />
+     </svg>
+    </div>
+    <div class="relative z-10 text-center px-4 max-w-5xl mx-auto"><!-- Lathe Machine Illustration -->
+     <div class="mb-8 flex justify-center">
+      <svg class="w-64 h-48 md:w-80 md:h-60" viewbox="0 0 400 300"><!-- Base --> <rect x="20" y="220" width="360" height="40" rx="5" fill="#334155" stroke="#3b82f6" stroke-width="2" /> <rect x="30" y="230" width="340" height="20" rx="3" fill="#1e293b" /> <!-- Headstock --> <rect x="40" y="120" width="80" height="100" rx="5" fill="#475569" stroke="#3b82f6" stroke-width="2" /> <circle cx="80" cy="170" r="35" fill="#1e293b" stroke="#8b5cf6" stroke-width="3" /> <circle cx="80" cy="170" r="20" fill="#334155" class="gear" /> <circle cx="80" cy="170" r="8" fill="#3b82f6" /> <!-- Spindle/Chuck --> <rect x="115" y="155" width="30" height="30" rx="2" fill="#64748b" stroke="#3b82f6" stroke-width="2" /> <circle cx="145" cy="170" r="25" fill="#475569" stroke="#8b5cf6" stroke-width="2" class="gear" /> <circle cx="145" cy="170" r="15" fill="#334155" /> <!-- Workpiece --> <rect class="lathe-part" x="170" y="160" width="120" height="20" rx="10" fill="linear-gradient(90deg, #94a3b8, #64748b)" stroke="#e2e8f0" stroke-width="1">
+        <animate attributename="fill" values="#94a3b8;#cbd5e1;#94a3b8" dur="2s" repeatcount="indefinite" />
+       </rect> <!-- Tool Post --> <g class="lathe-part">
+        <rect x="220" y="100" width="40" height="60" rx="3" fill="#475569" stroke="#3b82f6" stroke-width="2" />
+        <rect x="225" y="155" width="30" height="8" fill="#f59e0b" />
+        <polygon points="240,155 255,163 225,163" fill="#fbbf24" />
+       </g> <!-- Tailstock --> <rect x="300" y="140" width="60" height="80" rx="5" fill="#475569" stroke="#3b82f6" stroke-width="2" /> <rect x="280" y="165" width="25" height="10" fill="#64748b" /> <circle cx="330" cy="170" r="10" fill="#1e293b" stroke="#8b5cf6" stroke-width="2" /> <!-- Carriage/Bed --> <rect x="50" y="200" width="300" height="20" rx="3" fill="#475569" /> <line x1="60" y1="210" x2="340" y2="210" stroke="#3b82f6" stroke-width="2" stroke-dasharray="5,5">
+        <animate attributename="stroke-dashoffset" values="0;10" dur="1s" repeatcount="indefinite" />
+       </line> <!-- Sparks --> <g class="opacity-80">
+        <circle cx="240" cy="155" r="2" fill="#fbbf24">
+         <animate attributename="cy" values="155;145;155" dur="0.3s" repeatcount="indefinite" />
+         <animate attributename="opacity" values="1;0;1" dur="0.3s" repeatcount="indefinite" />
+        </circle>
+        <circle cx="245" cy="153" r="1.5" fill="#f59e0b">
+         <animate attributename="cy" values="153;140;153" dur="0.4s" repeatcount="indefinite" />
+         <animate attributename="opacity" values="1;0;1" dur="0.4s" repeatcount="indefinite" />
+        </circle>
+        <circle cx="235" cy="154" r="1" fill="#fcd34d">
+         <animate attributename="cy" values="154;148;154" dur="0.25s" repeatcount="indefinite" />
+         <animate attributename="opacity" values="1;0;1" dur="0.25s" repeatcount="indefinite" />
+        </circle>
+       </g> <!-- Control Panel --> <rect x="50" y="125" width="25" height="35" rx="3" fill="#1e293b" stroke="#3b82f6" stroke-width="1" /> <circle cx="62" cy="135" r="4" fill="#22c55e">
+        <animate attributename="opacity" values="1;0.5;1" dur="1s" repeatcount="indefinite" />
+       </circle> <circle cx="62" cy="148" r="4" fill="#ef4444" />
+      </svg>
+     </div>
+     <h1 id="hero-title" class="font-orbitron text-4xl md:text-6xl lg:text-7xl font-black mb-6 fade-up"><span class="text-gradient">TEKNIK PEMBUBUTAN</span></h1>
+     <p id="hero-subtitle" class="text-xl md:text-2xl text-slate-300 mb-8 fade-up stagger-2">Pelajari Dasar-Dasar Mesin Bubut untuk Menjadi Ahli Teknik Mesin</p>
+     <p class="text-slate-400 max-w-3xl mx-auto mb-10 fade-up stagger-3">Selamat datang di modul pembelajaran interaktif tentang teknik pembubutan. Di sini Anda akan mempelajari seluk-beluk mesin bubut, mulai dari pengertian dasar hingga praktik pengoperasian yang aman dan efisien.</p>
+     <div class="flex flex-wrap justify-center gap-4 fade-up stagger-4"><a href="#tujuan" class="btn-shine ripple px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl font-semibold text-lg shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 transition-all duration-300 hover:scale-105"> Mulai Belajar </a> <a href="#quiz" class="btn-shine ripple px-8 py-4 bg-slate-800 border border-slate-600 rounded-xl font-semibold text-lg hover:bg-slate-700 hover:border-blue-500 transition-all duration-300 hover:scale-105"> Latihan Soal </a>
+     </div><!-- Stats -->
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 fade-up stagger-5">
+      <div class="p-4 rounded-xl bg-slate-800/50 backdrop-blur border border-slate-700">
+       <div class="text-3xl md:text-4xl font-bold text-blue-400 counter" data-target="7">
+        0
+       </div>
+       <div class="text-slate-400 text-sm">
+        Materi Lengkap
+       </div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-800/50 backdrop-blur border border-slate-700">
+       <div class="text-3xl md:text-4xl font-bold text-purple-400 counter" data-target="10">
+        0
+       </div>
+       <div class="text-slate-400 text-sm">
+        Soal Latihan
+       </div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-800/50 backdrop-blur border border-slate-700">
+       <div class="text-3xl md:text-4xl font-bold text-pink-400 counter" data-target="12">
+        0
+       </div>
+       <div class="text-slate-400 text-sm">
+        Komponen Mesin
+       </div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-800/50 backdrop-blur border border-slate-700">
+       <div class="text-3xl md:text-4xl font-bold text-green-400 counter" data-target="5">
+        0
+       </div>
+       <div class="text-slate-400 text-sm">
+        Video Tutorial
+       </div>
+      </div>
+     </div>
+    </div><!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce"><span class="text-slate-400 text-sm">Scroll ke bawah</span>
+     <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+     </svg>
+    </div>
+   </section><!-- Divider -->
+   <div class="section-divider"></div><!-- Tujuan Pembelajaran Section -->
+   <section id="tujuan" class="py-20 px-4 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16 scroll-animate"><span class="inline-block px-4 py-2 bg-blue-500/20 text-blue-400 rounded-full text-sm font-medium mb-4"> 📚 Capaian Pembelajaran </span>
+      <h2 class="font-orbitron text-3xl md:text-5xl font-bold mb-4"><span class="text-gradient">TUJUAN PEMBELAJARAN</span></h2>
+      <p class="text-slate-400 max-w-2xl mx-auto">Setelah mempelajari modul ini, peserta didik diharapkan mampu mencapai kompetensi berikut</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Goal 1 -->
+      <div class="scroll-animate glow-border p-6 card-hover">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-xl font-bold shrink-0 pulse-glow">
+         1
+        </div>
+        <div>
+         <h3 class="font-semibold text-lg mb-2 text-white">Memahami Konsep Dasar</h3>
+         <p class="text-slate-400 text-sm leading-relaxed">Peserta didik mampu menjelaskan pengertian, prinsip kerja, dan konsep dasar proses pembubutan pada mesin bubut konvensional maupun CNC dengan benar dan sistematis.</p>
+        </div>
+       </div>
+      </div><!-- Goal 2 -->
+      <div class="scroll-animate glow-border p-6 card-hover" style="animation-delay: 0.1s;">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center text-xl font-bold shrink-0 pulse-glow">
+         2
+        </div>
+        <div>
+         <h3 class="font-semibold text-lg mb-2 text-white">Mengidentifikasi Komponen</h3>
+         <p class="text-slate-400 text-sm leading-relaxed">Peserta didik mampu mengidentifikasi dan menjelaskan fungsi setiap komponen utama mesin bubut, termasuk headstock, tailstock, carriage, dan sistem transmisi.</p>
+        </div>
+       </div>
+      </div><!-- Goal 3 -->
+      <div class="scroll-animate glow-border p-6 card-hover" style="animation-delay: 0.2s;">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-pink-700 flex items-center justify-center text-xl font-bold shrink-0 pulse-glow">
+         3
+        </div>
+        <div>
+         <h3 class="font-semibold text-lg mb-2 text-white">Mengetahui Fungsi &amp; Aplikasi</h3>
+         <p class="text-slate-400 text-sm leading-relaxed">Peserta didik mampu menjelaskan berbagai fungsi dan aplikasi mesin bubut dalam industri manufaktur, termasuk jenis-jenis pekerjaan yang dapat dilakukan.</p>
+        </div>
+       </div>
+      </div><!-- Goal 4 -->
+      <div class="scroll-animate glow-border p-6 card-hover" style="animation-delay: 0.3s;">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center text-xl font-bold shrink-0 pulse-glow">
+         4
+        </div>
+        <div>
+         <h3 class="font-semibold text-lg mb-2 text-white">Memahami Keselamatan Kerja</h3>
+         <p class="text-slate-400 text-sm leading-relaxed">Peserta didik mampu menerapkan prosedur keselamatan dan kesehatan kerja (K3) yang benar saat mengoperasikan mesin bubut untuk mencegah kecelakaan kerja.</p>
+        </div>
+       </div>
+      </div><!-- Goal 5 -->
+      <div class="scroll-animate glow-border p-6 card-hover" style="animation-delay: 0.4s;">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-600 flex items-center justify-center text-xl font-bold shrink-0 pulse-glow">
+         5
+        </div>
+        <div>
+         <h3 class="font-semibold text-lg mb-2 text-white">Menganalisis Parameter Pemotongan</h3>
+         <p class="text-slate-400 text-sm leading-relaxed">Peserta didik mampu menghitung dan menentukan parameter pemotongan yang tepat seperti kecepatan potong, kecepatan putar, dan kedalaman pemakanan.</p>
+        </div>
+       </div>
+      </div><!-- Goal 6 -->
+      <div class="scroll-animate glow-border p-6 card-hover" style="animation-delay: 0.5s;">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-600 flex items-center justify-center text-xl font-bold shrink-0 pulse-glow">
+         6
+        </div>
+        <div>
+         <h3 class="font-semibold text-lg mb-2 text-white">Mengevaluasi Hasil Kerja</h3>
+         <p class="text-slate-400 text-sm leading-relaxed">Peserta didik mampu memeriksa dan mengevaluasi hasil pembubutan sesuai dengan toleransi dan standar kualitas yang ditetapkan menggunakan alat ukur yang sesuai.</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Progress Indicator -->
+     <div class="mt-12 scroll-animate">
+      <div class="glow-border p-6">
+       <h4 class="font-semibold mb-4 text-center text-white">Target Pencapaian Kompetensi</h4>
+       <div class="space-y-4">
+        <div>
+         <div class="flex justify-between text-sm mb-1"><span class="text-slate-400">Pengetahuan (Kognitif)</span> <span class="text-blue-400">100%</span>
+         </div>
+         <div class="h-3 bg-slate-700 rounded-full overflow-hidden">
+          <div class="progress-bar h-full bg-gradient-to-r from-blue-500 to-blue-400 rounded-full" style="width: 100%;"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-sm mb-1"><span class="text-slate-400">Keterampilan (Psikomotorik)</span> <span class="text-purple-400">100%</span>
+         </div>
+         <div class="h-3 bg-slate-700 rounded-full overflow-hidden">
+          <div class="progress-bar h-full bg-gradient-to-r from-purple-500 to-purple-400 rounded-full" style="width: 100%; animation-delay: 0.3s;"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-sm mb-1"><span class="text-slate-400">Sikap (Afektif)</span> <span class="text-pink-400">100%</span>
+         </div>
+         <div class="h-3 bg-slate-700 rounded-full overflow-hidden">
+          <div class="progress-bar h-full bg-gradient-to-r from-pink-500 to-pink-400 rounded-full" style="width: 100%; animation-delay: 0.6s;"></div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Divider -->
+   <div class="section-divider"></div><!-- Pengertian Section -->
+   <section id="pengertian" class="py-20 px-4 bg-gradient-to-b from-slate-900 to-slate-800">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16 scroll-animate"><span class="inline-block px-4 py-2 bg-purple-500/20 text-purple-400 rounded-full text-sm font-medium mb-4"> 📖 Teori Dasar </span>
+      <h2 class="font-orbitron text-3xl md:text-5xl font-bold mb-4"><span class="text-gradient">PENGERTIAN PEMBUBUTAN</span></h2>
+      <p class="text-slate-400 max-w-2xl mx-auto">Memahami definisi, sejarah, dan konsep fundamental dari proses pembubutan</p>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-8 items-start"><!-- Main Definition -->
+      <div class="scroll-animate">
+       <div class="glow-border p-8">
+        <div class="flex items-center gap-3 mb-6">
+         <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+         </div>
+         <h3 class="text-xl font-bold text-white">Definisi Pembubutan</h3>
+        </div>
+        <div class="space-y-4 text-slate-300 leading-relaxed">
+         <p><strong class="text-blue-400">Pembubutan (Turning)</strong> adalah salah satu proses pemesinan yang paling fundamental dan banyak digunakan dalam industri manufaktur. Proses ini melibatkan pemotongan material dari benda kerja yang berputar menggunakan pahat potong (cutting tool) yang bergerak secara linier.</p>
+         <p>Dalam proses pembubutan, benda kerja dicekam pada chuck atau spindle yang berputar dengan kecepatan tertentu, sementara pahat potong yang diam atau bergerak menyentuh permukaan benda kerja untuk menyayat dan membentuk geometri yang diinginkan.</p>
+         <p>Mesin yang digunakan untuk melakukan proses pembubutan disebut <strong class="text-purple-400">Mesin Bubut (Lathe Machine)</strong>. Mesin ini merupakan salah satu mesin perkakas tertua dan paling serbaguna yang masih digunakan hingga saat ini dalam berbagai aplikasi industri.</p>
+        </div><!-- Key Points -->
+        <div class="mt-6 p-4 bg-slate-800/50 rounded-xl border border-slate-700">
+         <h4 class="font-semibold text-white mb-3">Poin-Poin Penting:</h4>
+         <ul class="space-y-2 text-sm text-slate-400">
+          <li class="flex items-start gap-2"><span class="text-green-400 mt-1">✓</span> Benda kerja berputar pada sumbu horizontal atau vertikal</li>
+          <li class="flex items-start gap-2"><span class="text-green-400 mt-1">✓</span> Pahat potong bergerak linier untuk menyayat material</li>
+          <li class="flex items-start gap-2"><span class="text-green-400 mt-1">✓</span> Menghasilkan bentuk silindris, kerucut, atau profil tertentu</li>
+          <li class="flex items-start gap-2"><span class="text-green-400 mt-1">✓</span> Dapat dikerjakan pada berbagai jenis material logam dan non-logam</li>
+         </ul>
+        </div>
+       </div>
+      </div><!-- Additional Info -->
+      <div class="space-y-6"><!-- History Card -->
+       <div class="scroll-animate glow-border p-6 card-hover">
+        <div class="flex items-center gap-3 mb-4">
+         <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-yellow-500 to-orange-600 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+         </div>
+         <h3 class="text-lg font-bold text-white">Sejarah Singkat</h3>
+        </div>
+        <p class="text-slate-400 text-sm leading-relaxed">Mesin bubut telah ada sejak zaman Mesir Kuno (sekitar 1300 SM) dalam bentuk yang sangat sederhana. Mesin bubut modern dikembangkan pada abad ke-18 oleh Henry Maudslay yang menciptakan mesin bubut dengan slide rest, memungkinkan pemotongan yang lebih presisi dan konsisten. Perkembangan ini menjadi tonggak penting dalam Revolusi Industri.</p>
+       </div><!-- Principle Card -->
+       <div class="scroll-animate glow-border p-6 card-hover" style="animation-delay: 0.1s;">
+        <div class="flex items-center gap-3 mb-4">
+         <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+         </div>
+         <h3 class="text-lg font-bold text-white">Prinsip Kerja</h3>
+        </div>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">Prinsip kerja mesin bubut didasarkan pada tiga gerakan utama:</p>
+        <div class="space-y-3">
+         <div class="flex items-center gap-3 p-3 bg-slate-800/50 rounded-lg">
+          <div class="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-sm">
+           1
+          </div>
+          <div><span class="text-white font-medium">Gerakan Utama (Main Motion)</span>
+           <p class="text-slate-500 text-xs">Putaran benda kerja pada spindle</p>
+          </div>
+         </div>
+         <div class="flex items-center gap-3 p-3 bg-slate-800/50 rounded-lg">
+          <div class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold text-sm">
+           2
+          </div>
+          <div><span class="text-white font-medium">Gerakan Makan (Feed Motion)</span>
+           <p class="text-slate-500 text-xs">Pergerakan pahat secara aksial atau radial</p>
+          </div>
+         </div>
+         <div class="flex items-center gap-3 p-3 bg-slate-800/50 rounded-lg">
+          <div class="w-8 h-8 rounded-full bg-pink-500/20 flex items-center justify-center text-pink-400 font-bold text-sm">
+           3
+          </div>
+          <div><span class="text-white font-medium">Gerakan Penyetelan (Depth of Cut)</span>
+           <p class="text-slate-500 text-xs">Pengaturan kedalaman pemakanan</p>
+          </div>
+         </div>
+        </div>
+       </div><!-- Types Card -->
+       <div class="scroll-animate glow-border p-6 card-hover" style="animation-delay: 0.2s;">
+        <div class="flex items-center gap-3 mb-4">
+         <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+         </div>
+         <h3 class="text-lg font-bold text-white">Jenis-Jenis Mesin Bubut</h3>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+         <div class="p-3 bg-slate-800/50 rounded-lg border border-slate-700 hover:border-blue-500 transition-colors"><span class="text-blue-400 font-medium text-sm">Bubut Konvensional</span>
+          <p class="text-slate-500 text-xs mt-1">Manual, operasi tangan</p>
+         </div>
+         <div class="p-3 bg-slate-800/50 rounded-lg border border-slate-700 hover:border-purple-500 transition-colors"><span class="text-purple-400 font-medium text-sm">Bubut CNC</span>
+          <p class="text-slate-500 text-xs mt-1">Computer Numerical Control</p>
+         </div>
+         <div class="p-3 bg-slate-800/50 rounded-lg border border-slate-700 hover:border-green-500 transition-colors"><span class="text-green-400 font-medium text-sm">Bubut Turret</span>
+          <p class="text-slate-500 text-xs mt-1">Multi-tool holder</p>
+         </div>
+         <div class="p-3 bg-slate-800/50 rounded-lg border border-slate-700 hover:border-yellow-500 transition-colors"><span class="text-yellow-400 font-medium text-sm">Bubut Vertikal</span>
+          <p class="text-slate-500 text-xs mt-1">Sumbu vertikal, benda besar</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Divider -->
+   <div class="section-divider"></div><!-- Fungsi Section -->
+   <section id="fungsi" class="py-20 px-4 bg-gradient-to-b from-slate-800 to-slate-900">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16 scroll-animate"><span class="inline-block px-4 py-2 bg-green-500/20 text-green-400 rounded-full text-sm font-medium mb-4"> ⚙️ Kegunaan &amp; Aplikasi </span>
+      <h2 class="font-orbitron text-3xl md:text-5xl font-bold mb-4"><span class="text-gradient">FUNGSI MESIN BUBUT</span></h2>
+      <p class="text-slate-400 max-w-2xl mx-auto">Berbagai operasi dan pekerjaan yang dapat dilakukan dengan mesin bubut</p>
+     </div><!-- Main Functions Grid -->
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12"><!-- Function 1 -->
+      <div class="scroll-animate group">
+       <div class="glow-border p-6 h-full card-hover">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/20 to-blue-600/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+         <svg class="w-8 h-8 text-blue-400" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="6" /> <circle cx="12" cy="12" r="2" />
+         </svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Pembubutan Rata (Facing)</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">Proses pemotongan permukaan ujung benda kerja untuk menghasilkan permukaan yang rata dan tegak lurus terhadap sumbu benda kerja. Operasi ini biasanya dilakukan di awal untuk menyiapkan permukaan referensi.</p>
+        <div class="flex flex-wrap gap-2"><span class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full">Persiapan</span> <span class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded-full">Finishing</span>
+        </div>
+       </div>
+      </div><!-- Function 2 -->
+      <div class="scroll-animate group" style="animation-delay: 0.1s;">
+       <div class="glow-border p-6 h-full card-hover">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500/20 to-purple-600/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+         <svg class="w-8 h-8 text-purple-400" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="12" height="16" rx="1" /> <line x1="6" y1="8" x2="18" y2="8" /> <line x1="6" y1="16" x2="18" y2="16" />
+         </svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Pembubutan Memanjang (Turning)</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">Proses pengurangan diameter benda kerja sepanjang sumbu dengan pahat yang bergerak sejajar sumbu. Operasi ini paling umum dilakukan untuk membuat poros, pin, dan komponen silindris lainnya.</p>
+        <div class="flex flex-wrap gap-2"><span class="px-2 py-1 bg-purple-500/20 text-purple-400 text-xs rounded-full">Poros</span> <span class="px-2 py-1 bg-purple-500/20 text-purple-400 text-xs rounded-full">Silinder</span>
+        </div>
+       </div>
+      </div><!-- Function 3 -->
+      <div class="scroll-animate group" style="animation-delay: 0.2s;">
+       <div class="glow-border p-6 h-full card-hover">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-500/20 to-green-600/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+         <svg class="w-8 h-8 text-green-400" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+         </svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Pembubutan Alur (Grooving)</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">Pembuatan alur atau celah pada permukaan benda kerja dengan pahat khusus. Alur ini dapat berupa alur untuk ring pengunci, O-ring, atau sebagai pemisah antara dua bagian yang berbeda diameter.</p>
+        <div class="flex flex-wrap gap-2"><span class="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">Alur O-ring</span> <span class="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">Snap ring</span>
+        </div>
+       </div>
+      </div><!-- Function 4 -->
+      <div class="scroll-animate group" style="animation-delay: 0.3s;">
+       <div class="glow-border p-6 h-full card-hover">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-500/20 to-orange-600/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+         <svg class="w-8 h-8 text-yellow-400" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+         </svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Pembuatan Ulir (Threading)</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">Proses pembuatan ulir luar (baut) atau ulir dalam (mur) pada benda kerja. Dapat membuat berbagai jenis ulir seperti metrik, withworth, ACME, dan trapesium dengan pitch yang presisi.</p>
+        <div class="flex flex-wrap gap-2"><span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 text-xs rounded-full">Ulir Luar</span> <span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 text-xs rounded-full">Ulir Dalam</span>
+        </div>
+       </div>
+      </div><!-- Function 5 -->
+      <div class="scroll-animate group" style="animation-delay: 0.4s;">
+       <div class="glow-border p-6 h-full card-hover">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500/20 to-rose-600/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+         <svg class="w-8 h-8 text-pink-400" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" /> <circle cx="12" cy="12" r="3" /> <line x1="12" y1="2" x2="12" y2="9" />
+         </svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Pengeboran (Drilling)</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">Pembuatan lubang pada bagian tengah benda kerja menggunakan mata bor yang dipasang pada tailstock. Lubang ini dapat digunakan sebagai lubang center atau lubang tembus untuk berbagai keperluan.</p>
+        <div class="flex flex-wrap gap-2"><span class="px-2 py-1 bg-pink-500/20 text-pink-400 text-xs rounded-full">Lubang Center</span> <span class="px-2 py-1 bg-pink-500/20 text-pink-400 text-xs rounded-full">Lubang Tembus</span>
+        </div>
+       </div>
+      </div><!-- Function 6 -->
+      <div class="scroll-animate group" style="animation-delay: 0.5s;">
+       <div class="glow-border p-6 h-full card-hover">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-teal-600/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+         <svg class="w-8 h-8 text-cyan-400" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5" /> <line x1="12" y1="22" x2="12" y2="15.5" /> <polyline points="22,8.5 12,15.5 2,8.5" />
+         </svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Pembubutan Tirus (Taper Turning)</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mb-4">Pembuatan bentuk kerucut atau tirus pada benda kerja. Dapat dilakukan dengan menggeser tailstock, menggunakan compound rest, atau attachment taper turning untuk sudut tirus yang presisi.</p>
+        <div class="flex flex-wrap gap-2"><span class="px-2 py-1 bg-cyan-500/20 text-cyan-400 text-xs rounded-full">Kerucut</span> <span class="px-2 py-1 bg-cyan-500/20 text-cyan-400 text-xs rounded-full">Morse Taper</span>
+        </div>
+       </div>
+      </div>
+     </div><!-- Additional Functions -->
+     <div class="scroll-animate">
+      <div class="glow-border p-8">
+       <h3 class="text-xl font-bold text-white mb-6 text-center">Fungsi Tambahan Mesin Bubut</h3>
+       <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-blue-500 transition-all hover:transform hover:scale-105">
+         <div class="text-2xl mb-2">
+          🔩
+         </div>
+         <h4 class="font-semibold text-white text-sm">Boring</h4>
+         <p class="text-slate-500 text-xs mt-1">Memperbesar lubang yang sudah ada dengan presisi tinggi</p>
+        </div>
+        <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-purple-500 transition-all hover:transform hover:scale-105">
+         <div class="text-2xl mb-2">
+          💎
+         </div>
+         <h4 class="font-semibold text-white text-sm">Knurling</h4>
+         <p class="text-slate-500 text-xs mt-1">Membuat tekstur bergerigi untuk grip pada permukaan</p>
+        </div>
+        <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-green-500 transition-all hover:transform hover:scale-105">
+         <div class="text-2xl mb-2">
+          ✂️
+         </div>
+         <h4 class="font-semibold text-white text-sm">Parting Off</h4>
+         <p class="text-slate-500 text-xs mt-1">Memotong/memisahkan benda kerja dari batang material</p>
+        </div>
+        <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-yellow-500 transition-all hover:transform hover:scale-105">
+         <div class="text-2xl mb-2">
+          🔘
+         </div>
+         <h4 class="font-semibold text-white text-sm">Reaming</h4>
+         <p class="text-slate-500 text-xs mt-1">Menghaluskan dan mempresisikan lubang yang sudah dibor</p>
+        </div>
+        <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-pink-500 transition-all hover:transform hover:scale-105">
+         <div class="text-2xl mb-2">
+          🎯
+         </div>
+         <h4 class="font-semibold text-white text-sm">Chamfering</h4>
+         <p class="text-slate-500 text-xs mt-1">Membuat sudut miring pada ujung atau tepi benda kerja</p>
+        </div>
+        <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-cyan-500 transition-all hover:transform hover:scale-105">
+         <div class="text-2xl mb-2">
+          〰️
+         </div>
+         <h4 class="font-semibold text-white text-sm">Form Turning</h4>
+         <p class="text-slate-500 text-xs mt-1">Membentuk profil khusus sesuai bentuk pahat</p>
+        </div>
+        <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-orange-500 transition-all hover:transform hover:scale-105">
+         <div class="text-2xl mb-2">
+          ⭕
+         </div>
+         <h4 class="font-semibold text-white text-sm">Spherical Turning</h4>
+         <p class="text-slate-500 text-xs mt-1">Membuat bentuk bola atau radius pada benda kerja</p>
+        </div>
+        <div class="p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-red-500 transition-all hover:transform hover:scale-105">
+         <div class="text-2xl mb-2">
+          ✨
+         </div>
+         <h4 class="font-semibold text-white text-sm">Polishing</h4>
+         <p class="text-slate-500 text-xs mt-1">Menghaluskan permukaan hingga mengkilap</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Divider -->
+   <div class="section-divider"></div><!-- Komponen Section -->
+   <section id="komponen" class="py-20 px-4 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
+    <div class="max-w-7xl mx-auto">
+     <div class="text-center mb-16 scroll-animate"><span class="inline-block px-4 py-2 bg-pink-500/20 text-pink-400 rounded-full text-sm font-medium mb-4"> 🔧 Bagian-Bagian Mesin </span>
+      <h2 class="font-orbitron text-3xl md:text-5xl font-bold mb-4"><span class="text-gradient">KOMPONEN MESIN BUBUT</span></h2>
+      <p class="text-slate-400 max-w-2xl mx-auto">Pelajari setiap komponen mesin bubut dan fungsinya secara detail</p>
+     </div><!-- Interactive Component Viewer -->
+     <div class="mb-12 scroll-animate">
+      <div class="glow-border p-6 md:p-8">
+       <div class="grid lg:grid-cols-2 gap-8 items-center"><!-- SVG Diagram -->
+        <div class="relative">
+         <svg viewbox="0 0 500 350" class="w-full h-auto"><!-- Background --> <rect x="0" y="0" width="500" height="350" fill="#1e293b" rx="10" /> <!-- Grid Lines --> <g stroke="#334155" stroke-width="0.5">
+           <line x1="50" y1="0" x2="50" y2="350" />
+           <line x1="100" y1="0" x2="100" y2="350" />
+           <line x1="150" y1="0" x2="150" y2="350" />
+           <line x1="200" y1="0" x2="200" y2="350" />
+           <line x1="250" y1="0" x2="250" y2="350" />
+           <line x1="300" y1="0" x2="300" y2="350" />
+           <line x1="350" y1="0" x2="350" y2="350" />
+           <line x1="400" y1="0" x2="400" y2="350" />
+           <line x1="450" y1="0" x2="450" y2="350" />
+           <line x1="0" y1="50" x2="500" y2="50" />
+           <line x1="0" y1="100" x2="500" y2="100" />
+           <line x1="0" y1="150" x2="500" y2="150" />
+           <line x1="0" y1="200" x2="500" y2="200" />
+           <line x1="0" y1="250" x2="500" y2="250" />
+           <line x1="0" y1="300" x2="500" y2="300" />
+          </g> <!-- Bed/Meja Mesin --> <g id="comp-bed" class="cursor-pointer component-part" data-component="bed">
+           <rect x="30" y="280" width="440" height="50" rx="5" fill="#475569" stroke="#3b82f6" stroke-width="2" />
+           <rect x="40" y="290" width="420" height="30" rx="3" fill="#334155" />
+           <line x1="50" y1="305" x2="450" y2="305" stroke="#3b82f6" stroke-width="2" stroke-dasharray="10,5" />
+           <text x="250" y="320" fill="#94a3b8" font-size="10" text-anchor="middle">
+            BED (MEJA MESIN)
+           </text>
+          </g> <!-- Headstock --> <g id="comp-headstock" class="cursor-pointer component-part" data-component="headstock">
+           <rect x="40" y="140" width="100" height="140" rx="5" fill="#475569" stroke="#8b5cf6" stroke-width="2" />
+           <rect x="50" y="150" width="80" height="60" rx="3" fill="#334155" />
+           <circle cx="90" cy="200" r="40" fill="#1e293b" stroke="#8b5cf6" stroke-width="3" />
+           <circle cx="90" cy="200" r="25" fill="#475569" class="gear" />
+           <circle cx="90" cy="200" r="10" fill="#3b82f6" />
+           <text x="90" y="270" fill="#a78bfa" font-size="9" text-anchor="middle">
+            HEADSTOCK
+           </text>
+          </g> <!-- Chuck --> <g id="comp-chuck" class="cursor-pointer component-part" data-component="chuck">
+           <circle cx="155" cy="200" r="35" fill="#64748b" stroke="#22c55e" stroke-width="2" />
+           <circle cx="155" cy="200" r="20" fill="#475569" />
+           <rect x="145" y="165" width="20" height="8" fill="#334155" />
+           <rect x="145" y="227" width="20" height="8" fill="#334155" />
+           <rect x="120" y="190" width="8" height="20" fill="#334155" />
+           <rect x="182" y="190" width="8" height="20" fill="#334155" />
+           <text x="155" y="250" fill="#4ade80" font-size="9" text-anchor="middle">
+            CHUCK
+           </text>
+          </g> <!-- Workpiece --> <g id="comp-workpiece" class="cursor-pointer component-part" data-component="workpiece">
+           <rect x="190" y="188" width="140" height="24" rx="12" fill="#94a3b8" stroke="#f59e0b" stroke-width="2">
+            <animate attributename="fill" values="#94a3b8;#cbd5e1;#94a3b8" dur="3s" repeatcount="indefinite" />
+           </rect>
+           <text x="260" y="175" fill="#fbbf24" font-size="9" text-anchor="middle">
+            BENDA KERJA
+           </text>
+          </g> <!-- Carriage --> <g id="comp-carriage" class="cursor-pointer component-part" data-component="carriage">
+           <rect x="220" y="220" width="80" height="60" rx="3" fill="#475569" stroke="#ec4899" stroke-width="2" />
+           <rect x="230" y="230" width="60" height="20" fill="#334155" rx="2" />
+           <circle cx="240" cy="265" r="8" fill="#1e293b" stroke="#ec4899" stroke-width="1" />
+           <circle cx="290" cy="265" r="8" fill="#1e293b" stroke="#ec4899" stroke-width="1" />
+           <text x="260" y="295" fill="#f472b6" font-size="9" text-anchor="middle">
+            CARRIAGE
+           </text>
+          </g> <!-- Tool Post --> <g id="comp-toolpost" class="cursor-pointer component-part" data-component="toolpost">
+           <rect x="245" y="130" width="50" height="60" rx="3" fill="#475569" stroke="#06b6d4" stroke-width="2" />
+           <rect x="250" y="185" width="40" height="8" fill="#f59e0b" />
+           <polygon points="270,185 290,193 250,193" fill="#fbbf24" />
+           <circle cx="270" cy="150" r="10" fill="#334155" stroke="#06b6d4" stroke-width="1" />
+           <text x="270" y="120" fill="#22d3ee" font-size="9" text-anchor="middle">
+            TOOL POST
+           </text>
+          </g> <!-- Tailstock --> <g id="comp-tailstock" class="cursor-pointer component-part" data-component="tailstock">
+           <rect x="380" y="160" width="80" height="120" rx="5" fill="#475569" stroke="#ef4444" stroke-width="2" />
+           <rect x="350" y="190" width="35" height="20" fill="#64748b" />
+           <circle cx="420" cy="200" r="15" fill="#1e293b" stroke="#ef4444" stroke-width="2" />
+           <circle cx="420" cy="200" r="5" fill="#ef4444" />
+           <rect x="390" y="250" width="60" height="10" fill="#334155" rx="2" />
+           <text x="420" y="295" fill="#f87171" font-size="9" text-anchor="middle">
+            TAILSTOCK
+           </text>
+          </g> <!-- Lead Screw --> <g id="comp-leadscrew" class="cursor-pointer component-part" data-component="leadscrew">
+           <line x1="140" y1="265" x2="380" y2="265" stroke="#a855f7" stroke-width="6" />
+           <g stroke="#c084fc" stroke-width="1">
+            <line x1="150" y1="262" x2="150" y2="268" />
+            <line x1="170" y1="262" x2="170" y2="268" />
+            <line x1="190" y1="262" x2="190" y2="268" />
+            <line x1="210" y1="262" x2="210" y2="268" />
+            <line x1="230" y1="262" x2="230" y2="268" />
+            <line x1="250" y1="262" x2="250" y2="268" />
+            <line x1="270" y1="262" x2="270" y2="268" />
+            <line x1="290" y1="262" x2="290" y2="268" />
+            <line x1="310" y1="262" x2="310" y2="268" />
+            <line x1="330" y1="262" x2="330" y2="268" />
+            <line x1="350" y1="262" x2="350" y2="268" />
+            <line x1="370" y1="262" x2="370" y2="268" />
+           </g>
+          </g> <!-- Title --> <text x="250" y="30" fill="#f8fafc" font-size="14" text-anchor="middle" font-weight="bold">
+           DIAGRAM KOMPONEN MESIN BUBUT
+          </text> <text x="250" y="48" fill="#64748b" font-size="10" text-anchor="middle">
+           Klik pada komponen untuk melihat detail
+          </text>
+         </svg>
+        </div><!-- Component Info Panel -->
+        <div id="component-info" class="p-6 bg-slate-800/50 rounded-xl border border-slate-700">
+         <div id="default-info">
+          <div class="text-center py-8">
+           <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-10 h-10 text-blue-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+            </svg>
+           </div>
+           <h3 class="text-xl font-bold text-white mb-2">Pilih Komponen</h3>
+           <p class="text-slate-400">Klik pada bagian mesin bubut di diagram untuk melihat informasi detail tentang komponen tersebut</p>
+          </div>
+         </div>
+         <div id="bed-info" class="hidden">
+          <div class="flex items-center gap-3 mb-4">
+           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center"><span class="text-2xl">🛏️</span>
+           </div>
+           <div>
+            <h3 class="text-xl font-bold text-white">Bed (Meja Mesin)</h3><span class="text-blue-400 text-sm">Komponen Utama</span>
+           </div>
+          </div>
+          <p class="text-slate-300 mb-4">Bed atau meja mesin adalah fondasi utama mesin bubut yang berfungsi sebagai tempat tumpuan dan penahan seluruh komponen mesin lainnya.</p>
+          <h4 class="font-semibold text-white mb-2">Fungsi Utama:</h4>
+          <ul class="space-y-2 text-slate-400 text-sm">
+           <li class="flex items-start gap-2"><span class="text-blue-400">•</span> Menopang seluruh komponen mesin bubut</li>
+           <li class="flex items-start gap-2"><span class="text-blue-400">•</span> Menyediakan jalur gerakan untuk carriage</li>
+           <li class="flex items-start gap-2"><span class="text-blue-400">•</span> Menjaga kelurusan dan kesejajaran komponen</li>
+           <li class="flex items-start gap-2"><span class="text-blue-400">•</span> Menyerap getaran selama proses pembubutan</li>
+          </ul>
+         </div>
+         <div id="headstock-info" class="hidden">
+          <div class="flex items-center gap-3 mb-4">
+           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center"><span class="text-2xl">⚙️</span>
+           </div>
+           <div>
+            <h3 class="text-xl font-bold text-white">Headstock (Kepala Tetap)</h3><span class="text-purple-400 text-sm">Komponen Utama</span>
+           </div>
+          </div>
+          <p class="text-slate-300 mb-4">Headstock adalah bagian mesin bubut yang terletak di sebelah kiri dan berfungsi sebagai tempat spindle utama dan sistem transmisi roda gigi.</p>
+          <h4 class="font-semibold text-white mb-2">Fungsi Utama:</h4>
+          <ul class="space-y-2 text-slate-400 text-sm">
+           <li class="flex items-start gap-2"><span class="text-purple-400">•</span> Menempatkan dan memutar spindle utama</li>
+           <li class="flex items-start gap-2"><span class="text-purple-400">•</span> Mengatur kecepatan putar melalui gearbox</li>
+           <li class="flex items-start gap-2"><span class="text-purple-400">•</span> Mentransmisikan daya dari motor ke spindle</li>
+           <li class="flex items-start gap-2"><span class="text-purple-400">•</span> Menyediakan berbagai rasio kecepatan</li>
+          </ul>
+         </div>
+         <div id="chuck-info" class="hidden">
+          <div class="flex items-center gap-3 mb-4">
+           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center"><span class="text-2xl">🔘</span>
+           </div>
+           <div>
+            <h3 class="text-xl font-bold text-white">Chuck (Cekam)</h3><span class="text-green-400 text-sm">Komponen Pencekam</span>
+           </div>
+          </div>
+          <p class="text-slate-300 mb-4">Chuck adalah alat pencekam yang dipasang pada spindle untuk menjepit dan menahan benda kerja selama proses pembubutan.</p>
+          <h4 class="font-semibold text-white mb-2">Jenis-jenis Chuck:</h4>
+          <ul class="space-y-2 text-slate-400 text-sm">
+           <li class="flex items-start gap-2"><span class="text-green-400">•</span> <strong>3-Jaw Chuck:</strong> Self-centering, untuk benda silindris</li>
+           <li class="flex items-start gap-2"><span class="text-green-400">•</span> <strong>4-Jaw Chuck:</strong> Independent jaw, untuk benda tidak simetris</li>
+           <li class="flex items-start gap-2"><span class="text-green-400">•</span> <strong>Collet Chuck:</strong> Presisi tinggi untuk diameter kecil</li>
+           <li class="flex items-start gap-2"><span class="text-green-400">•</span> <strong>Magnetic Chuck:</strong> Untuk material ferromagnetic</li>
+          </ul>
+         </div>
+         <div id="workpiece-info" class="hidden">
+          <div class="flex items-center gap-3 mb-4">
+           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-500 to-orange-600 flex items-center justify-center"><span class="text-2xl">🔧</span>
+           </div>
+           <div>
+            <h3 class="text-xl font-bold text-white">Benda Kerja (Workpiece)</h3><span class="text-yellow-400 text-sm">Material yang Dikerjakan</span>
+           </div>
+          </div>
+          <p class="text-slate-300 mb-4">Benda kerja adalah material yang akan dibentuk melalui proses pembubutan. Material ini dicekam pada chuck dan berputar bersama spindle.</p>
+          <h4 class="font-semibold text-white mb-2">Jenis Material:</h4>
+          <ul class="space-y-2 text-slate-400 text-sm">
+           <li class="flex items-start gap-2"><span class="text-yellow-400">•</span> Baja karbon, baja paduan, stainless steel</li>
+           <li class="flex items-start gap-2"><span class="text-yellow-400">•</span> Aluminium, tembaga, kuningan</li>
+           <li class="flex items-start gap-2"><span class="text-yellow-400">•</span> Plastik teknik (POM, Nylon, PTFE)</li>
+           <li class="flex items-start gap-2"><span class="text-yellow-400">•</span> Kayu, karet, dan material komposit</li>
+          </ul>
+         </div>
+         <div id="carriage-info" class="hidden">
+          <div class="flex items-center gap-3 mb-4">
+           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center"><span class="text-2xl">🚃</span>
+           </div>
+           <div>
+            <h3 class="text-xl font-bold text-white">Carriage (Eretan)</h3><span class="text-pink-400 text-sm">Sistem Pergerakan</span>
+           </div>
+          </div>
+          <p class="text-slate-300 mb-4">Carriage adalah bagian yang bergerak di sepanjang bed dan membawa tool post. Terdiri dari saddle, cross slide, dan compound rest.</p>
+          <h4 class="font-semibold text-white mb-2">Bagian-bagian Carriage:</h4>
+          <ul class="space-y-2 text-slate-400 text-sm">
+           <li class="flex items-start gap-2"><span class="text-pink-400">•</span> <strong>Saddle:</strong> Bagian utama yang bergerak di atas bed</li>
+           <li class="flex items-start gap-2"><span class="text-pink-400">•</span> <strong>Cross Slide:</strong> Bergerak tegak lurus sumbu spindle</li>
+           <li class="flex items-start gap-2"><span class="text-pink-400">•</span> <strong>Compound Rest:</strong> Dapat diatur sudutnya untuk taper</li>
+           <li class="flex items-start gap-2"><span class="text-pink-400">•</span> <strong>Apron:</strong> Mengontrol gerakan otomatis carriage</li>
+          </ul>
+         </div>
+         <div id="toolpost-info" class="hidden">
+          <div class="flex items-center gap-3 mb-4">
+           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-600 flex items-center justify-center"><span class="text-2xl">🔨</span>
+           </div>
+           <div>
+            <h3 class="text-xl font-bold text-white">Tool Post (Dudukan Pahat)</h3><span class="text-cyan-400 text-sm">Sistem Pemegang Pahat</span>
+           </div>
+          </div>
+          <p class="text-slate-300 mb-4">Tool post adalah tempat untuk memasang dan mengencangkan pahat potong. Posisinya dapat diatur untuk berbagai jenis operasi pembubutan.</p>
+          <h4 class="font-semibold text-white mb-2">Jenis Tool Post:</h4>
+          <ul class="space-y-2 text-slate-400 text-sm">
+           <li class="flex items-start gap-2"><span class="text-cyan-400">•</span> <strong>Lantern Tool Post:</strong> Tipe dasar, adjustment terbatas</li>
+           <li class="flex items-start gap-2"><span class="text-cyan-400">•</span> <strong>Quick Change:</strong> Penggantian pahat cepat</li>
+           <li class="flex items-start gap-2"><span class="text-cyan-400">•</span> <strong>Turret Tool Post:</strong> Multiple tools, rotasi cepat</li>
+           <li class="flex items-start gap-2"><span class="text-cyan-400">•</span> <strong>Indexable:</strong> Posisi preset yang presisi</li>
+          </ul>
+         </div>
+         <div id="tailstock-info" class="hidden">
+          <div class="flex items-center gap-3 mb-4">
+           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-red-700 flex items-center justify-center"><span class="text-2xl">🎯</span>
+           </div>
+           <div>
+            <h3 class="text-xl font-bold text-white">Tailstock (Kepala Lepas)</h3><span class="text-red-400 text-sm">Komponen Pendukung</span>
+           </div>
+          </div>
+          <p class="text-slate-300 mb-4">Tailstock terletak di sebelah kanan bed dan dapat digeser sesuai panjang benda kerja. Berfungsi untuk menyangga benda kerja panjang dan memasang alat bantu.</p>
+          <h4 class="font-semibold text-white mb-2">Fungsi Utama:</h4>
+          <ul class="space-y-2 text-slate-400 text-sm">
+           <li class="flex items-start gap-2"><span class="text-red-400">•</span> Menyangga ujung benda kerja yang panjang</li>
+           <li class="flex items-start gap-2"><span class="text-red-400">•</span> Memasang center point untuk akurasi</li>
+           <li class="flex items-start gap-2"><span class="text-red-400">•</span> Memasang mata bor untuk pengeboran</li>
+           <li class="flex items-start gap-2"><span class="text-red-400">•</span> Dapat di-offset untuk pembubutan tirus</li>
+          </ul>
+         </div>
+         <div id="leadscrew-info" class="hidden">
+          <div class="flex items-center gap-3 mb-4">
+           <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-purple-700 flex items-center justify-center"><span class="text-2xl">🔩</span>
+           </div>
+           <div>
+            <h3 class="text-xl font-bold text-white">Lead Screw (Poros Transportir)</h3><span class="text-violet-400 text-sm">Sistem Penggerak</span>
+           </div>
+          </div>
+          <p class="text-slate-300 mb-4">Lead screw adalah poros berulir yang berfungsi untuk menggerakkan carriage secara otomatis. Sangat penting untuk operasi pembuatan ulir dan feeding otomatis.</p>
+          <h4 class="font-semibold text-white mb-2">Fungsi Utama:</h4>
+          <ul class="space-y-2 text-slate-400 text-sm">
+           <li class="flex items-start gap-2"><span class="text-violet-400">•</span> Menggerakkan carriage secara otomatis</li>
+           <li class="flex items-start gap-2"><span class="text-violet-400">•</span> Menentukan pitch ulir yang akan dibuat</li>
+           <li class="flex items-start gap-2"><span class="text-violet-400">•</span> Sinkronisasi dengan putaran spindle</li>
+           <li class="flex items-start gap-2"><span class="text-violet-400">•</span> Memberikan gerakan feeding yang presisi</li>
+          </ul>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div><!-- Components Detail Cards -->
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Motor -->
+      <div class="scroll-animate component-card group">
+       <div class="glow-border p-6 h-full card-hover">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500/20 to-blue-600/20 flex items-center justify-center mb-4 component-icon">
+         <svg class="w-8 h-8 text-blue-400 gear" viewbox="0 0 24 24" fill="currentColor"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1 0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66z" />
+         </svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Motor Listrik</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Sumber tenaga utama yang menggerakkan spindle melalui sistem transmisi. Biasanya menggunakan motor AC atau DC dengan berbagai kapasitas daya sesuai ukuran mesin.</p>
+       </div>
+      </div><!-- Gearbox -->
+      <div class="scroll-animate component-card group" style="animation-delay: 0.1s;">
+       <div class="glow-border p-6 h-full card-hover">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/20 to-purple-600/20 flex items-center justify-center mb-4 component-icon">
+         <svg class="w-8 h-8 text-purple-400" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2" /> <circle cx="8" cy="12" r="3" /> <circle cx="16" cy="12" r="3" /> <line x1="11" y1="12" x2="13" y2="12" />
+         </svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Gearbox (Kotak Roda Gigi)</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Sistem roda gigi yang mengatur kecepatan putar spindle dan feed rate. Memungkinkan operator memilih berbagai kecepatan sesuai kebutuhan pemotongan.</p>
+       </div>
+      </div><!-- Spindle -->
+      <div class="scroll-animate component-card group" style="animation-delay: 0.2s;">
+       <div class="glow-border p-6 h-full card-hover">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500/20 to-green-600/20 flex items-center justify-center mb-4 component-icon">
+         <svg class="w-8 h-8 text-green-400" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="10" width="18" height="4" rx="2" /> <circle cx="7" cy="12" r="1" fill="currentColor" /> <circle cx="12" cy="12" r="1" fill="currentColor" /> <circle cx="17" cy="12" r="1" fill="currentColor" />
+         </svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Spindle (Poros Utama)</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Poros berputar yang menghubungkan motor dengan chuck. Spindle memiliki lubang tirus untuk memasang berbagai aksesoris dan memiliki bantalan presisi tinggi.</p>
+       </div>
+      </div><!-- Apron -->
+      <div class="scroll-animate component-card group" style="animation-delay: 0.3s;">
+       <div class="glow-border p-6 h-full card-hover">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-500/20 to-orange-600/20 flex items-center justify-center mb-4 component-icon">
+         <svg class="w-8 h-8 text-yellow-400" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" /> <circle cx="8" cy="8" r="2" /> <circle cx="16" cy="8" r="2" /> <circle cx="12" cy="16" r="2" /> <line x1="10" y1="8" x2="14" y2="8" /> <line x1="8" y1="10" x2="12" y2="14" /> <line x1="16" y1="10" x2="12" y2="14" />
+         </svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Apron</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Bagian dari carriage yang berisi mekanisme untuk mengontrol gerakan otomatis. Terdapat handwheel dan tuas untuk mengaktifkan longitudinal feed dan cross feed.</p>
+       </div>
+      </div><!-- Cross Slide -->
+      <div class="scroll-animate component-card group" style="animation-delay: 0.4s;">
+       <div class="glow-border p-6 h-full card-hover">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500/20 to-rose-600/20 flex items-center justify-center mb-4 component-icon">
+         <svg class="w-8 h-8 text-pink-400" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="22" /> <line x1="2" y1="12" x2="22" y2="12" /> <polygon points="12,2 15,7 9,7" fill="currentColor" /> <polygon points="12,22 15,17 9,17" fill="currentColor" /> <polygon points="2,12 7,9 7,15" fill="currentColor" /> <polygon points="22,12 17,9 17,15" fill="currentColor" />
+         </svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Cross Slide</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Komponen yang bergerak tegak lurus terhadap sumbu spindle. Mengatur kedalaman pemakanan dan memungkinkan facing operation.</p>
+       </div>
+      </div><!-- Compound Rest -->
+      <div class="scroll-animate component-card group" style="animation-delay: 0.5s;">
+       <div class="glow-border p-6 h-full card-hover">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-teal-600/20 flex items-center justify-center mb-4 component-icon">
+         <svg class="w-8 h-8 text-cyan-400" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20 L12 4 L20 20" /> <line x1="8" y1="14" x2="16" y2="14" /> <circle cx="12" cy="14" r="2" />
+         </svg>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-2">Compound Rest</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Bagian yang dapat diputar pada berbagai sudut untuk pembubutan tirus dan chamfer. Dilengkapi dengan skala derajat untuk pengaturan sudut yang presisi.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Divider -->
+   <div class="section-divider"></div><!-- Video Section -->
+   <section id="video" class="py-20 px-4 bg-gradient-to-b from-slate-900 to-slate-800">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16 scroll-animate"><span class="inline-block px-4 py-2 bg-red-500/20 text-red-400 rounded-full text-sm font-medium mb-4"> 🎬 Video Tutorial </span>
+      <h2 class="font-orbitron text-3xl md:text-5xl font-bold mb-4"><span class="text-gradient">VIDEO PEMBELAJARAN</span></h2>
+      <p class="text-slate-400 max-w-2xl mx-auto">Tonton video tutorial untuk memahami proses pembubutan secara visual</p>
+     </div><!-- Video Tabs -->
+     <div class="mb-8 scroll-animate">
+      <div class="flex flex-wrap justify-center gap-2 p-2 bg-slate-800/50 rounded-xl"><button class="video-tab active px-4 py-2 rounded-lg text-sm font-medium transition-all bg-blue-600 text-white" data-video="intro"> Pengenalan Mesin Bubut </button> <button class="video-tab px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-slate-700" data-video="safety"> Keselamatan Kerja </button> <button class="video-tab px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-slate-700" data-video="operation"> Pengoperasian Dasar </button> <button class="video-tab px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-slate-700" data-video="turning"> Teknik Pembubutan </button> <button class="video-tab px-4 py-2 rounded-lg text-sm font-medium transition-all text-slate-400 hover:text-white hover:bg-slate-700" data-video="threading"> Pembuatan Ulir </button>
+      </div>
+     </div><!-- Video Container -->
+     <div class="scroll-animate">
+      <div class="glow-border overflow-hidden">
+       <div id="video-container" class="aspect-video bg-slate-800 flex items-center justify-center"><!-- Embedded YouTube Video -->
+        <iframe width="100%" height="100%" src="https://www.youtube.com/embed/sMwkGpLemsE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+       </div>
+      </div>
+     </div><!-- Video List -->
+     <div class="mt-8 grid md:grid-cols-2 lg:grid-cols-3 gap-4 scroll-animate">
+      <div class="video-card p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-blue-500 transition-all cursor-pointer card-hover" data-video="intro">
+       <div class="flex gap-4">
+        <div class="w-24 h-16 rounded-lg bg-slate-700 flex items-center justify-center shrink-0">
+         <svg class="w-8 h-8 text-red-400" fill="currentColor" viewbox="0 0 24 24"><path d="M8 5v14l11-7z" />
+         </svg>
+        </div>
+        <div>
+         <h4 class="font-medium text-white text-sm">Pengenalan Mesin Bubut</h4>
+         <p class="text-slate-500 text-xs mt-1">Komponen dasar dan cara kerja</p><span class="text-slate-600 text-xs">15:30</span>
+        </div>
+       </div>
+      </div>
+      <div class="video-card p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-blue-500 transition-all cursor-pointer card-hover" data-video="safety">
+       <div class="flex gap-4">
+        <div class="w-24 h-16 rounded-lg bg-slate-700 flex items-center justify-center shrink-0">
+         <svg class="w-8 h-8 text-yellow-400" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+         </svg>
+        </div>
+        <div>
+         <h4 class="font-medium text-white text-sm">Keselamatan Kerja (K3)</h4>
+         <p class="text-slate-500 text-xs mt-1">Prosedur keamanan operasional</p><span class="text-slate-600 text-xs">12:45</span>
+        </div>
+       </div>
+      </div>
+      <div class="video-card p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-blue-500 transition-all cursor-pointer card-hover" data-video="operation">
+       <div class="flex gap-4">
+        <div class="w-24 h-16 rounded-lg bg-slate-700 flex items-center justify-center shrink-0">
+         <svg class="w-8 h-8 text-green-400" fill="currentColor" viewbox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1 0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66z" />
+         </svg>
+        </div>
+        <div>
+         <h4 class="font-medium text-white text-sm">Pengoperasian Dasar</h4>
+         <p class="text-slate-500 text-xs mt-1">Langkah-langkah memulai mesin</p><span class="text-slate-600 text-xs">18:20</span>
+        </div>
+       </div>
+      </div>
+      <div class="video-card p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-blue-500 transition-all cursor-pointer card-hover" data-video="turning">
+       <div class="flex gap-4">
+        <div class="w-24 h-16 rounded-lg bg-slate-700 flex items-center justify-center shrink-0">
+         <svg class="w-8 h-8 text-blue-400" fill="currentColor" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10" />
+         </svg>
+        </div>
+        <div>
+         <h4 class="font-medium text-white text-sm">Teknik Pembubutan Rata</h4>
+         <p class="text-slate-500 text-xs mt-1">Facing dan turning operation</p><span class="text-slate-600 text-xs">22:15</span>
+        </div>
+       </div>
+      </div>
+      <div class="video-card p-4 bg-slate-800/50 rounded-xl border border-slate-700 hover:border-blue-500 transition-all cursor-pointer card-hover" data-video="threading">
+       <div class="flex gap-4">
+        <div class="w-24 h-16 rounded-lg bg-slate-700 flex items-center justify-center shrink-0">
+         <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+         </svg>
+        </div>
+        <div>
+         <h4 class="font-medium text-white text-sm">Pembuatan Ulir</h4>
+         <p class="text-slate-500 text-xs mt-1">Threading technique mastery</p><span class="text-slate-600 text-xs">25:40</span>
+        </div>
+       </div>
+      </div>
+      <div class="p-4 bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-xl border border-blue-500/30 flex items-center justify-center">
+       <div class="text-center"><span class="text-3xl mb-2 block">📚</span> <span class="text-slate-400 text-sm">Lebih banyak video segera hadir!</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Divider -->
+   <div class="section-divider"></div><!-- Quiz Section -->
+   <section id="quiz" class="py-20 px-4 bg-gradient-to-b from-slate-800 to-slate-900">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-16 scroll-animate"><span class="inline-block px-4 py-2 bg-yellow-500/20 text-yellow-400 rounded-full text-sm font-medium mb-4"> 📝 Uji Pemahaman </span>
+      <h2 class="font-orbitron text-3xl md:text-5xl font-bold mb-4"><span class="text-gradient">LATIHAN SOAL</span></h2>
+      <p class="text-slate-400 max-w-2xl mx-auto">Uji pemahaman Anda tentang materi pembubutan dengan menjawab soal-soal berikut</p>
+     </div><!-- Quiz Container -->
+     <div class="scroll-animate">
+      <div id="quiz-container" class="glow-border p-6 md:p-8"><!-- Quiz Progress -->
+       <div class="mb-8">
+        <div class="flex justify-between items-center mb-2"><span class="text-slate-400 text-sm">Progres Kuis</span> <span id="quiz-progress-text" class="text-blue-400 font-medium">Soal 1 dari 10</span>
+        </div>
+        <div class="h-3 bg-slate-700 rounded-full overflow-hidden">
+         <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full transition-all duration-500" style="width: 10%;"></div>
+        </div>
+       </div><!-- Question -->
+       <div id="quiz-question-container">
+        <div class="mb-6"><span class="inline-block px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-sm font-medium mb-4"> Pertanyaan <span id="current-question-num">1</span> </span>
+         <h3 id="quiz-question" class="text-xl md:text-2xl font-bold text-white leading-relaxed">Apa fungsi utama dari komponen Headstock pada mesin bubut?</h3>
+        </div><!-- Options -->
+        <div id="quiz-options" class="space-y-3"><button class="quiz-option w-full text-left p-4 rounded-xl border border-slate-600 hover:border-blue-500 transition-all" data-option="A">
+          <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-sm font-bold text-slate-300">A</span> <span class="text-slate-300">Menyangga ujung benda kerja yang panjang</span>
+          </div></button> <button class="quiz-option w-full text-left p-4 rounded-xl border border-slate-600 hover:border-blue-500 transition-all" data-option="B">
+          <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-sm font-bold text-slate-300">B</span> <span class="text-slate-300">Menempatkan spindle utama dan sistem transmisi</span>
+          </div></button> <button class="quiz-option w-full text-left p-4 rounded-xl border border-slate-600 hover:border-blue-500 transition-all" data-option="C">
+          <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-sm font-bold text-slate-300">C</span> <span class="text-slate-300">Menggerakkan pahat secara otomatis</span>
+          </div></button> <button class="quiz-option w-full text-left p-4 rounded-xl border border-slate-600 hover:border-blue-500 transition-all" data-option="D">
+          <div class="flex items-center gap-3"><span class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-sm font-bold text-slate-300">D</span> <span class="text-slate-300">Tempat memasang mata bor</span>
+          </div></button>
+        </div><!-- Feedback -->
+        <div id="quiz-feedback" class="mt-6 p-4 rounded-xl hidden">
+         <div class="flex items-start gap-3">
+          <div id="feedback-icon" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0"></div>
+          <div>
+           <p id="feedback-text" class="font-medium"></p>
+           <p id="feedback-explanation" class="text-sm mt-1 text-slate-400"></p>
+          </div>
+         </div>
+        </div><!-- Navigation -->
+        <div class="mt-8 flex justify-between items-center"><button id="prev-btn" class="px-6 py-3 rounded-xl border border-slate-600 text-slate-400 hover:border-blue-500 hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed" disabled> ← Sebelumnya </button> <button id="next-btn" class="btn-shine px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl font-medium shadow-lg hover:shadow-blue-500/30 transition-all disabled:opacity-50" disabled> Selanjutnya → </button>
+        </div>
+       </div><!-- Quiz Result -->
+       <div id="quiz-result" class="hidden text-center py-8">
+        <div id="result-icon" class="w-24 h-24 rounded-full mx-auto mb-6 flex items-center justify-center"></div>
+        <h3 id="result-title" class="text-3xl font-bold text-white mb-2"></h3>
+        <p id="result-subtitle" class="text-slate-400 mb-6"></p>
+        <div class="grid grid-cols-3 gap-4 max-w-md mx-auto mb-8">
+         <div class="p-4 bg-slate-800/50 rounded-xl">
+          <div id="correct-count" class="text-2xl font-bold text-green-400">
+           0
+          </div>
+          <div class="text-slate-500 text-sm">
+           Benar
+          </div>
+         </div>
+         <div class="p-4 bg-slate-800/50 rounded-xl">
+          <div id="wrong-count" class="text-2xl font-bold text-red-400">
+           0
+          </div>
+          <div class="text-slate-500 text-sm">
+           Salah
+          </div>
+         </div>
+         <div class="p-4 bg-slate-800/50 rounded-xl">
+          <div id="score-percent" class="text-2xl font-bold text-blue-400">
+           0%
+          </div>
+          <div class="text-slate-500 text-sm">
+           Skor
+          </div>
+         </div>
+        </div><button id="restart-quiz" class="btn-shine px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-xl font-semibold shadow-lg hover:shadow-blue-500/30 transition-all"> 🔄 Ulangi Kuis </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-12 px-4 bg-slate-900 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto">
+     <div class="grid md:grid-cols-3 gap-8 mb-8">
+      <div>
+       <div class="flex items-center gap-3 mb-4">
+        <svg class="gear w-8 h-8 text-blue-500" viewbox="0 0 24 24" fill="currentColor"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97 0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.31-.61-.22l-2.49 1c-.52-.39-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0-.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1 0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66z" />
+        </svg><span class="font-orbitron font-bold text-xl text-gradient">PEMBUBUTAN</span>
+       </div>
+       <p class="text-slate-400 text-sm">Modul pembelajaran interaktif tentang teknik pembubutan untuk siswa SMK dan mahasiswa teknik mesin.</p>
+      </div>
+      <div>
+       <h4 class="font-semibold text-white mb-4">Navigasi Cepat</h4>
+       <ul class="space-y-2 text-sm">
+        <li><a href="#tujuan" class="text-slate-400 hover:text-blue-400 transition-colors">Tujuan Pembelajaran</a></li>
+        <li><a href="#pengertian" class="text-slate-400 hover:text-blue-400 transition-colors">Pengertian Pembubutan</a></li>
+        <li><a href="#fungsi" class="text-slate-400 hover:text-blue-400 transition-colors">Fungsi Mesin Bubut</a></li>
+        <li><a href="#komponen" class="text-slate-400 hover:text-blue-400 transition-colors">Komponen Mesin</a></li>
+        <li><a href="#video" class="text-slate-400 hover:text-blue-400 transition-colors">Video Pembelajaran</a></li>
+        <li><a href="#quiz" class="text-slate-400 hover:text-blue-400 transition-colors">Latihan Soal</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="font-semibold text-white mb-4">Sumber Belajar</h4>
+       <ul class="space-y-2 text-sm">
+        <li><span class="text-slate-400">📘 Buku Teknik Pemesinan</span></li>
+        <li><span class="text-slate-400">🎓 Modul SMK Teknik Mesin</span></li>
+        <li><span class="text-slate-400">🏭 Standar Industri Manufaktur</span></li>
+        <li><span class="text-slate-400">🔧 Panduan Operator Mesin</span></li>
+       </ul>
+      </div>
+     </div>
+     <div class="border-t border-slate-800 pt-8 text-center">
+      <p class="text-slate-500 text-sm">© 2024 Modul Pembelajaran Pembubutan. Dibuat dengan ❤️ untuk pendidikan teknik.</p>
+     </div>
+    </div>
+   </footer><!-- Back to Top Button --> <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 shadow-lg shadow-blue-500/30 flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:scale-110 z-50">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg></button>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      site_title: 'PEMBUBUTAN',
+      hero_subtitle: 'Pelajari Dasar-Dasar Mesin Bubut untuk Menjadi Ahli Teknik Mesin',
+      background_color: '#0f172a',
+      surface_color: '#1e293b',
+      text_color: '#f8fafc',
+      primary_action_color: '#3b82f6',
+      secondary_action_color: '#8b5cf6'
+    };
+    
+    let config = { ...defaultConfig };
+    
+    // Quiz Data
+    const quizData = [
+      {
+        question: "Apa fungsi utama dari komponen Headstock pada mesin bubut?",
+        options: [
+          "Menyangga ujung benda kerja yang panjang",
+          "Menempatkan spindle utama dan sistem transmisi",
+          "Menggerakkan pahat secara otomatis",
+          "Tempat memasang mata bor"
+        ],
+        correct: 1,
+        explanation: "Headstock (kepala tetap) berfungsi untuk menempatkan spindle utama dan sistem transmisi roda gigi yang mengatur kecepatan putar."
+      },
+      {
+        question: "Gerakan utama (main motion) pada proses pembubutan adalah?",
+        options: [
+          "Gerakan pahat ke arah benda kerja",
+          "Gerakan carriage sepanjang bed",
+          "Putaran benda kerja pada spindle",
+          "Gerakan tailstock mendekati headstock"
+        ],
+        correct: 2,
+        explanation: "Gerakan utama pada pembubutan adalah putaran benda kerja pada spindle, yang merupakan gerakan pemotongan utama."
+      },
+      {
+        question: "Komponen mana yang digunakan untuk mencekam benda kerja pada mesin bubut?",
+        options: [
+          "Tailstock",
+          "Carriage",
+          "Chuck",
+          "Tool post"
+        ],
+        correct: 2,
+        explanation: "Chuck (cekam) adalah alat pencekam yang dipasang pada spindle untuk menjepit dan menahan benda kerja selama proses pembubutan."
+      },
+      {
+        question: "Proses pembuatan permukaan rata pada ujung benda kerja disebut?",
+        options: [
+          "Turning",
+          "Facing",
+          "Grooving",
+          "Threading"
+        ],
+        correct: 1,
+        explanation: "Facing adalah proses pemotongan permukaan ujung benda kerja untuk menghasilkan permukaan yang rata dan tegak lurus terhadap sumbu benda kerja."
+      },
+      {
+        question: "Lead screw pada mesin bubut berfungsi untuk?",
+        options: [
+          "Menahan benda kerja",
+          "Menggerakkan carriage secara otomatis",
+          "Mengatur kecepatan spindle",
+          "Menyimpan pelumas"
+        ],
+        correct: 1,
+        explanation: "Lead screw (poros transportir) berfungsi untuk menggerakkan carriage secara otomatis, terutama penting untuk operasi pembuatan ulir."
+      },
+      {
+        question: "Jenis chuck yang memiliki rahang yang dapat diatur secara independen adalah?",
+        options: [
+          "3-Jaw Chuck",
+          "4-Jaw Chuck",
+          "Collet Chuck",
+          "Magnetic Chuck"
+        ],
+        correct: 1,
+        explanation: "4-Jaw Chuck memiliki rahang yang dapat diatur secara independen, cocok untuk mencekam benda kerja yang tidak simetris atau tidak beraturan."
+      },
+      {
+        question: "Komponen Compound Rest pada mesin bubut dapat digunakan untuk?",
+        options: [
+          "Memperbesar lubang",
+          "Membuat bentuk tirus/kerucut",
+          "Memotong ulir",
+          "Menghaluskan permukaan"
+        ],
+        correct: 1,
+        explanation: "Compound Rest dapat diputar pada berbagai sudut untuk pembubutan tirus (taper turning) dan chamfering."
+      },
+      {
+        question: "Proses Knurling pada mesin bubut bertujuan untuk?",
+        options: [
+          "Membuat lubang",
+          "Memotong benda kerja",
+          "Membuat tekstur bergerigi pada permukaan",
+          "Menghaluskan permukaan"
+        ],
+        correct: 2,
+        explanation: "Knurling adalah proses membuat tekstur bergerigi atau pattern pada permukaan benda kerja untuk meningkatkan grip."
+      },
+      {
+        question: "Apron pada mesin bubut terletak di bagian?",
+        options: [
+          "Headstock",
+          "Tailstock",
+          "Carriage",
+          "Bed"
+        ],
+        correct: 2,
+        explanation: "Apron adalah bagian dari carriage yang berisi mekanisme untuk mengontrol gerakan otomatis longitudinal dan cross feed."
+      },
+      {
+        question: "Fungsi tailstock yang dapat di-offset adalah untuk?",
+        options: [
+          "Mempercepat putaran spindle",
+          "Membuat pembubutan tirus",
+          "Meningkatkan kekuatan cekaman",
+          "Mengurangi getaran"
+        ],
+        correct: 1,
+        explanation: "Tailstock dapat di-offset (digeser dari sumbu) untuk membuat pembubutan tirus pada benda kerja yang panjang."
+      }
+    ];
+    
+    let currentQuestion = 0;
+    let userAnswers = [];
+    let quizCompleted = false;
+
+    // Video data
+    const videoData = {
+      intro: {
+        title: "Pengenalan Mesin Bubut",
+        desc: "Video ini akan menjelaskan komponen-komponen dasar mesin bubut dan cara kerjanya secara menyeluruh.",
+        duration: "15:30",
+        views: "12.5K views"
+      },
+      safety: {
+        title: "Keselamatan Kerja (K3)",
+        desc: "Pelajari prosedur keselamatan dan kesehatan kerja yang wajib diterapkan saat mengoperasikan mesin bubut.",
+        duration: "12:45",
+        views: "8.3K views"
+      },
+      operation: {
+        title: "Pengoperasian Dasar",
+        desc: "Tutorial langkah demi langkah untuk memulai dan mengoperasikan mesin bubut dengan benar.",
+        duration: "18:20",
+        views: "15.2K views"
+      },
+      turning: {
+        title: "Teknik Pembubutan Rata",
+        desc: "Pelajari teknik facing dan turning untuk menghasilkan permukaan yang rata dan silindris.",
+        duration: "22:15",
+        views: "10.7K views"
+      },
+      threading: {
+        title: "Pembuatan Ulir",
+        desc: "Panduan lengkap teknik threading untuk membuat ulir luar dan dalam dengan presisi tinggi.",
+        duration: "25:40",
+        views: "9.8K views"
+      }
+    };
+
+    // DOM Content Loaded
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize all functionality
+      initNavigation();
+      initScrollAnimations();
+      initCounters();
+      initComponentInteractions();
+      initVideoTabs();
+      initQuiz();
+      initBackToTop();
+      initSmoothScroll();
+    });
+
+    // Navigation Menu Toggle
+    function initNavigation() {
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const navbar = document.getElementById('navbar');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function() {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', function(event) {
+        if (!navbar.contains(event.target)) {
+          mobileMenu.classList.add('hidden');
+        }
+      });
+
+      // Active nav link based on scroll position
+      const navLinks = document.querySelectorAll('nav a[href^="#"]');
+      const sections = document.querySelectorAll('section[id]');
+
+      function setActiveNavLink() {
+        const scrollPosition = window.scrollY + 100;
+
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.offsetHeight;
+          const sectionId = section.getAttribute('id');
+
+          if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+            navLinks.forEach(link => {
+              link.classList.remove('nav-active');
+              if (link.getAttribute('href') === `#${sectionId}`) {
+                link.classList.add('nav-active');
+              }
+            });
+          }
+        });
+      }
+
+      window.addEventListener('scroll', setActiveNavLink);
+      setActiveNavLink(); // Set initial active link
+    }
+
+    // Scroll Animations
+    function initScrollAnimations() {
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, observerOptions);
+
+      const animatedElements = document.querySelectorAll('.scroll-animate');
+      animatedElements.forEach(element => {
+        observer.observe(element);
+      });
+    }
+
+    // Counter Animations
+    function initCounters() {
+      const counters = document.querySelectorAll('.counter');
+      const speed = 200;
+
+      function animateCounter(counter) {
+        const target = parseInt(counter.getAttribute('data-target'));
+        const count = parseInt(counter.innerText);
+        const increment = target / speed;
+
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(() => animateCounter(counter), 1);
+        } else {
+          counter.innerText = target;
+        }
+      }
+
+      const counterObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounter(entry.target);
+            counterObserver.unobserve(entry.target);
+          }
+        });
+      });
+
+      counters.forEach(counter => {
+        counterObserver.observe(counter);
+      });
+    }
+
+    // Component Interactions
+    function initComponentInteractions() {
+      const componentParts = document.querySelectorAll('.component-part');
+
+      componentParts.forEach(part => {
+        part.addEventListener('click', function() {
+          const component = this.getAttribute('data-component');
+          showComponentInfo(component);
+        });
+      });
+    }
+
+    function showComponentInfo(component) {
+      // Hide all info panels
+      const infoPanels = document.querySelectorAll('#component-info > div[id$="-info"]');
+      infoPanels.forEach(panel => panel.classList.add('hidden'));
+
+      // Show default info
+      document.getElementById('default-info').classList.add('hidden');
+
+      // Show selected component info
+      const selectedPanel = document.getElementById(`${component}-info`);
+      if (selectedPanel) {
+        selectedPanel.classList.remove('hidden');
+      }
+    }
+
+    // Video Tabs
+    function initVideoTabs() {
+      const videoTabs = document.querySelectorAll('.video-tab');
+      const videoTitle = document.getElementById('video-title');
+      const videoDesc = document.getElementById('video-desc');
+      const videoDuration = document.getElementById('video-duration');
+      const videoViews = document.getElementById('video-views');
+
+      videoTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          // Remove active class from all tabs
+          videoTabs.forEach(t => t.classList.remove('active'));
+          this.classList.add('active');
+
+          const videoType = this.getAttribute('data-video');
+          const video = videoData[videoType];
+
+          if (video && videoTitle && videoDesc && videoDuration && videoViews) {
+            videoTitle.textContent = video.title;
+            videoDesc.textContent = video.desc;
+            videoDuration.textContent = video.duration;
+            videoViews.textContent = video.views;
+          }
+        });
+      });
+
+      // Video card clicks
+      const videoCards = document.querySelectorAll('.video-card');
+      videoCards.forEach(card => {
+        card.addEventListener('click', function() {
+          const videoType = this.getAttribute('data-video');
+          const tab = document.querySelector(`.video-tab[data-video="${videoType}"]`);
+          if (tab) {
+            tab.click();
+          }
+        });
+      });
+    }
+
+    // Quiz Functionality
+    function initQuiz() {
+      const quizOptions = document.querySelectorAll('.quiz-option');
+      const nextBtn = document.getElementById('next-btn');
+      const prevBtn = document.getElementById('prev-btn');
+      const feedback = document.getElementById('quiz-feedback');
+      const feedbackIcon = document.getElementById('feedback-icon');
+      const feedbackText = document.getElementById('feedback-text');
+      const feedbackExplanation = document.getElementById('feedback-explanation');
+
+      quizOptions.forEach(option => {
+        option.addEventListener('click', function() {
+          if (quizCompleted) return;
+
+          const selectedOption = parseInt(this.getAttribute('data-option').charCodeAt(0) - 65); // A=0, B=1, etc.
+          const correctAnswer = quizData[currentQuestion].correct;
+
+          // Remove previous selections
+          quizOptions.forEach(opt => {
+            opt.classList.remove('correct', 'incorrect');
+          });
+
+          // Mark selected answer
+          userAnswers[currentQuestion] = selectedOption;
+
+          if (selectedOption === correctAnswer) {
+            this.classList.add('correct');
+            showFeedback(true, 'Jawaban Benar! 🎉', quizData[currentQuestion].explanation);
+          } else {
+            this.classList.add('incorrect');
+            showFeedback(false, 'Jawaban Salah ❌', quizData[currentQuestion].explanation);
+          }
+
+          // Enable next button
+          if (nextBtn) nextBtn.disabled = false;
+        });
+      });
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', nextQuestion);
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', prevQuestion);
+      }
+
+      // Restart quiz
+      const restartBtn = document.getElementById('restart-quiz');
+      if (restartBtn) {
+        restartBtn.addEventListener('click', restartQuiz);
+      }
+    }
+
+    function showFeedback(isCorrect, text, explanation) {
+      const feedback = document.getElementById('quiz-feedback');
+      const feedbackIcon = document.getElementById('feedback-icon');
+      const feedbackText = document.getElementById('feedback-text');
+      const feedbackExplanation = document.getElementById('feedback-explanation');
+
+      if (feedback && feedbackIcon && feedbackText && feedbackExplanation) {
+        feedbackIcon.innerHTML = isCorrect ?
+          '<svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>' :
+          '<svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>';
+
+        feedbackText.textContent = text;
+        feedbackExplanation.textContent = explanation;
+        feedback.classList.remove('hidden');
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuestion < quizData.length - 1) {
+        currentQuestion++;
+        loadQuestion();
+      } else {
+        showQuizResult();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        loadQuestion();
+      }
+    }
+
+    function loadQuestion() {
+      const questionElement = document.getElementById('quiz-question');
+      const optionsContainer = document.getElementById('quiz-options');
+      const currentQuestionNum = document.getElementById('current-question-num');
+      const progressBar = document.getElementById('quiz-progress-bar');
+      const progressText = document.getElementById('quiz-progress-text');
+      const nextBtn = document.getElementById('next-btn');
+      const prevBtn = document.getElementById('prev-btn');
+      const feedback = document.getElementById('quiz-feedback');
+
+      if (questionElement && optionsContainer && currentQuestionNum && progressBar && progressText) {
+        const question = quizData[currentQuestion];
+
+        questionElement.textContent = question.question;
+        currentQuestionNum.textContent = currentQuestion + 1;
+
+        // Update progress
+        const progress = ((currentQuestion + 1) / quizData.length) * 100;
+        progressBar.style.width = `${progress}%`;
+        progressText.textContent = `Soal ${currentQuestion + 1} dari ${quizData.length}`;
+
+        // Load options
+        const optionElements = optionsContainer.querySelectorAll('.quiz-option');
+        optionElements.forEach((optionElement, index) => {
+          const optionLetter = String.fromCharCode(65 + index); // A, B, C, D
+          const optionText = optionElement.querySelector('span:last-child');
+          if (optionText) {
+            optionText.textContent = question.options[index];
+          }
+          optionElement.setAttribute('data-option', optionLetter);
+          optionElement.classList.remove('correct', 'incorrect');
+        });
+
+        // Enable/disable buttons
+        if (prevBtn) prevBtn.disabled = currentQuestion === 0;
+        if (nextBtn) nextBtn.disabled = true;
+
+        // Hide feedback
+        if (feedback) feedback.classList.add('hidden');
+      }
+    }
+
+    function showQuizResult() {
+      const quizContainer = document.getElementById('quiz-question-container');
+      const resultContainer = document.getElementById('quiz-result');
+      const correctCount = document.getElementById('correct-count');
+      const wrongCount = document.getElementById('wrong-count');
+      const scorePercent = document.getElementById('score-percent');
+      const resultIcon = document.getElementById('result-icon');
+      const resultTitle = document.getElementById('result-title');
+      const resultSubtitle = document.getElementById('result-subtitle');
+
+      if (quizContainer && resultContainer) {
+        quizContainer.classList.add('hidden');
+        resultContainer.classList.remove('hidden');
+
+        const correct = userAnswers.filter((answer, index) => answer === quizData[index].correct).length;
+        const wrong = quizData.length - correct;
+        const score = Math.round((correct / quizData.length) * 100);
+
+        if (correctCount) correctCount.textContent = correct;
+        if (wrongCount) wrongCount.textContent = wrong;
+        if (scorePercent) scorePercent.textContent = `${score}%`;
+
+        if (resultIcon && resultTitle && resultSubtitle) {
+          if (score >= 80) {
+            resultIcon.innerHTML = '<svg class="w-16 h-16 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
+            resultTitle.textContent = 'Luar Biasa! 🎉';
+            resultSubtitle.textContent = 'Anda telah menguasai materi pembubutan dengan sangat baik!';
+          } else if (score >= 60) {
+            resultIcon.innerHTML = '<svg class="w-16 h-16 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"></path></svg>';
+            resultTitle.textContent = 'Cukup Baik! 👍';
+            resultSubtitle.textContent = 'Anda memahami sebagian besar materi. Coba ulangi untuk hasil yang lebih baik!';
+          } else {
+            resultIcon.innerHTML = '<svg class="w-16 h-16 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
+            resultTitle.textContent = 'Perlu Belajar Lagi 📚';
+            resultSubtitle.textContent = 'Jangan berkecil hati! Pelajari kembali materi dan coba kuis ini lagi.';
+          }
+        }
+
+        quizCompleted = true;
+      }
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      userAnswers = [];
+      quizCompleted = false;
+
+      const quizContainer = document.getElementById('quiz-question-container');
+      const resultContainer = document.getElementById('quiz-result');
+
+      if (quizContainer && resultContainer) {
+        resultContainer.classList.add('hidden');
+        quizContainer.classList.remove('hidden');
+      }
+
+      loadQuestion();
+    }
+
+    // Back to Top Button
+    function initBackToTop() {
+      const backToTopBtn = document.getElementById('back-to-top');
+
+      if (backToTopBtn) {
+        window.addEventListener('scroll', function() {
+          if (window.scrollY > 300) {
+            backToTopBtn.classList.remove('opacity-0', 'invisible');
+          } else {
+            backToTopBtn.classList.add('opacity-0', 'invisible');
+          }
+        });
+
+        backToTopBtn.addEventListener('click', function() {
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+        });
+      }
+    }
+
+    // Smooth Scroll for Anchor Links
+    function initSmoothScroll() {
+      const anchorLinks = document.querySelectorAll('a[href^="#"]');
+
+      anchorLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute('href').substring(1);
+          const targetElement = document.getElementById(targetId);
+
+          if (targetElement) {
+            const offsetTop = targetElement.offsetTop - 80; // Account for fixed navbar
+            window.scrollTo({
+              top: offsetTop,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    }
+
+    // Initialize quiz on load
+    loadQuestion();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bb360e8564fe9d5',t:'MTc2Nzk1NTg3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
